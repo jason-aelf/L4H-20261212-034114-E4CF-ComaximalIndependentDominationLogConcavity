@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034114-E4CF-ComaximalIndependentDominationLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $G_n=\\mathcal G(\\mathbb Z/n\\mathbb Z)$ and write its independent domination polynomial as\n$$\nD_i(G_n;x)=\\sum_{j\\ge 0} a_j(n)x^j.\n$$\nHere $a_j(n)$ counts independent dominating vertex sets of size $j$. Such a set contains no adjacent pair, and each vertex outside it has a neighbor in it.\n\nIs the coefficient sequence log-concave for every $n$? That is, for all integers $n\\ge 2$ and $j\\ge 0$, does\n$$\na_j(n)a_{j+2}(n)\\le a_{j+1}(n)^2\n$$\nhold? Every degree is retained, with coefficient zero at each absent degree.",
+          "title": "Log-concavity of independent domination polynomials of reduced comaximal graphs",
+          "value": "This subquestion asks whether three consecutive degree coefficients always satisfy the log-concavity inequality as the modulus varies. The coefficients count sizes of independent dominating sets."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，令 $G_n=\\mathcal G(\\mathbb Z/n\\mathbb Z)$，将其独立支配多项式写成\n$$\nD_i(G_n;x)=\\sum_{j\\ge 0} a_j(n)x^j.\n$$\n其中 $a_j(n)$ 是大小为 $j$ 的独立支配集的个数。独立支配集中的任意两个顶点均不相邻，且集合外的每个顶点都与集合内某个顶点相邻。\n\n这里的对数凹性指对每个整数 $j\\ge 0$ 都有\n$$\na_j(n)a_{j+2}(n)\\le a_{j+1}(n)^2\n$$\n系数序列保留每个次数，缺项的系数为零。问这一性质是否对所有整数 $n\\ge 2$ 成立？",
+          "title": "删减共极大图的独立支配多项式的对数凹性",
+          "value": "这一子问考察模数变化时，任意三个连续次数的系数是否总满足对数凹不等式。系数按集合大小计数独立支配集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elham Mehdi-Nezhad"
+        ],
+        "locator": "Section Seven, Problem Seven dot Three, the independent domination polynomial and log-concavity. The middle identity of Theorem Five dot Five specifies the polynomial.",
+        "path": "README.md",
+        "prior_credit": "Mehdi-Nezhad posed the broader question in Problem Seven dot Three. Theorem Five dot Five and the four family weights in Example Five dot Seven give a counterexample to universal log-concavity. Example Five dot Seven also cites Rather for the polynomial of the full graph.",
+        "revision": "949f12b8efc93bc5b9abbddf064c2b13804805ff",
+        "sha256": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8"
+      },
+      "state": "preparing",
+      "target_digest": "11d72db8f8c0196f7d0aa6f526059ce1a3a60ee5d3cdf8e573f479b0aa225129"
+    }
+  }
 }
