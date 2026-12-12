@@ -24,6 +24,30 @@
           "value": "这一子问考察模数变化时，任意三个连续次数的系数是否总满足对数凹不等式。系数按集合大小计数独立支配集。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest admissible moduli include prime powers, where the graph is empty and the polynomial is constant one. Degrees with no family of the indicated weight, including internal gaps and the tail, have coefficient zero.",
+        "correspondence": {
+          "conclusion": "For all admissible moduli and natural starting indices, the product of the first and third coefficients is at most the square of the middle coefficient.",
+          "correspondence": "The residue class type weight and maximal intersecting family bijection turn the middle identity of Theorem Five dot Five into a finite cardinality at each degree. The final Lean comparison uses those exact counts.",
+          "definitions": "The reduced graph removes units and the Jacobson radical. Nonempty proper subsets of the distinct primes index type classes. The coefficient counts maximal intersecting families at each total class size.",
+          "hypotheses": "The modulus is an integer at least two. Every degree index is a natural number. The sequence includes zero counts at absent degrees and applies to every finite nonzero residue ring.",
+          "reviewer": "site-review-IMQG1JgTT0lnvakLf5VrKrUleysM-jpMUCIcp_MuR-s",
+          "scope": "The target formalizes the universal log-concavity question for the independent domination polynomial. The other polynomials, unimodality and zero analysis in the same numbered problem are separate research questions.",
+          "source_statement": "Problem Seven dot Three names log-concavity for the three polynomials in Theorem Five dot Five. This proposition takes the independent domination polynomial and asks whether its degree coefficients are log-concave for every modulus."
+        },
+        "dependencies": "The original graph definition, Theorem Two dot Four, Theorem Four dot One, Corollary Five dot Four and the middle identity of Theorem Five dot Five justify the model. Mathlib provides natural arithmetic, prime factors and finite set operations.",
+        "domains": "The modulus, primes, class sizes, family sizes, degrees and coefficients are natural numbers. The residue ring viewpoint is valid for positive moduli and the quotient used for class size is exact.",
+        "evidence": {
+          "audit_sha256": "3ffedfe1844791a12207004ae972ba1f17cd2220bf96d2bfa3b6cd1b4403d31e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f840837b3e1d423d6f0be84094c367c3ca20cd3688fdf090415aa8d0b1676e1"
+        },
+        "nonvacuity": "The family weights at modulus thirty are five, seven, nine and fourteen. The fifth, sixth and seventh coefficients are one, zero and one, respectively, which falsifies the universally quantified inequality.",
+        "preparer": "site-publication-949f12b8efc93bc5b9abbddf064c2b13804805ff",
+        "reviewer": "site-review-IMQG1JgTT0lnvakLf5VrKrUleysM-jpMUCIcp_MuR-s",
+        "source_sha256": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8",
+        "target_digest": "11d72db8f8c0196f7d0aa6f526059ce1a3a60ee5d3cdf8e573f479b0aa225129"
+      },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
@@ -34,7 +58,7 @@
         "revision": "949f12b8efc93bc5b9abbddf064c2b13804805ff",
         "sha256": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11d72db8f8c0196f7d0aa6f526059ce1a3a60ee5d3cdf8e573f479b0aa225129"
     }
   }
