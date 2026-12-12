@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $G_n=\\mathcal G(\\mathbb Z/n\\mathbb Z)$",
+      "id": "modulus",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $R=\\mathbb Z/n\\mathbb Z$. The vertex set of $G_n$ is $R\\setminus(U(R)\\cup J(R))$, where $U(R)$ is the unit group and $J(R)$ the Jacobson radical. Distinct vertices $a,b$ are adjacent if $Ra+Rb=R$.\n\nLet $P$ be the set of distinct prime divisors of $n$ and put $r=\\prod_{p\\in P}p$. The types are the nonempty proper subsets $A$ of $P$",
+      "id": "reduced-types",
+      "lean_fragment": "let primes := n.primeFactors\n    let radical := primes.prod id\n    let types := (primes.powerset.erase ∅).erase primes",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ be the set of distinct prime divisors of $n$ and put $r=\\prod_{p\\in P}p$. The types are the nonempty proper subsets $A$ of $P$, with sizes\n$$\nw_n(A)=\\frac{n}{r}\\prod_{p\\in P\\setminus A}(p-1).\n$$",
+      "id": "class-size",
+      "lean_fragment": "let weight (A : Finset ℕ) : ℕ :=\n      (n / radical) * (primes \\ A).prod (fun p => p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family of types is intersecting if every two members meet, and is maximal if no further type can be added while preserving this property.",
+      "id": "maximal-intersection",
+      "lean_fragment": "let maximalIntersecting (family : Finset (Finset ℕ)) : Prop :=\n      (∀ A ∈ family, ∀ B ∈ family, (A ∩ B).Nonempty) ∧\n        ∀ A ∈ types, (∀ B ∈ family, (A ∩ B).Nonempty) → A ∈ family",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the notation of Theorem 5.5,\n$$\nD_i(G_n;x)=\n\\sum_{\\mathcal F\\ \\mathrm{maximal\\ intersecting}}\nx^{\\sum_{A\\in\\mathcal F} w_n(A)}.\n$$\nEach family contributes once, so equal exponents add their contributions. When $n$ is a prime power, $G_n$ has no vertices. Its unique independent dominating set is empty, giving $D_i(G_n;x)=1$.",
+      "id": "coefficients",
+      "lean_fragment": "let coeff (j : ℕ) : ℕ :=\n      (types.powerset.filter fun family =>\n        maximalIntersecting family ∧ family.sum weight = j).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the coefficient sequence log-concave for every $n$? That is, for all integers $n\\ge 2$ and $j\\ge 0$, does\n$$\na_j(n)a_{j+2}(n)\\le a_{j+1}(n)^2\n$$\nhold? Every degree is retained, with coefficient zero at each absent degree.",
+      "id": "log-concavity",
+      "lean_fragment": "∀ j : ℕ, coeff j * coeff (j + 2) ≤ coeff (j + 1) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-949f12b8efc93bc5b9abbddf064c2b13804805ff",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts maximal intersecting type families by total class size. It states the universal adjacent coefficient inequality, with every missing degree contributing zero.",
+      "credit": "Elham Mehdi-Nezhad posed the question and gave the generating identity and the four family weights at modulus thirty. These data yield a counterexample for the reduced graph. The example also credits B. A. Rather for the full graph polynomial.",
+      "motivation": "Problem Seven dot Three asks about coefficient behavior across residue moduli. The independent domination polynomial counts independent dominating sets by size, and log-concavity tests how three consecutive coefficients constrain one another.",
+      "statement": "For each integer $n\\ge 2$, let $G_n=\\mathcal G(\\mathbb Z/n\\mathbb Z)$ and write its independent domination polynomial as\n$$\nD_i(G_n;x)=\\sum_{j\\ge 0} a_j(n)x^j.\n$$\nHere $a_j(n)$ counts independent dominating vertex sets of size $j$. Such a set contains no adjacent pair, and each vertex outside it has a neighbor in it.\n\nIs the coefficient sequence log-concave for every $n$? That is, for all integers $n\\ge 2$ and $j\\ge 0$, does\n$$\na_j(n)a_{j+2}(n)\\le a_{j+1}(n)^2\n$$\nhold? Every degree is retained, with coefficient zero at each absent degree.",
+      "title": "Log-concavity of independent domination polynomials of reduced comaximal graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标按型类大小之和计数极大相交型族，并对每个模数及每组三个连续次数陈述对数凹不等式。缺项的系数记为零。",
+      "credit": "Elham Mehdi-Nezhad 提出原问题，给出生成函数恒等式及模三十的四个型族权重。这些数据给出删减图的反例。该例还为全图的多项式引用了 B. A. Rather 的工作。",
+      "motivation": "原论文第七点三题研究模数变化时删减共极大图的多项式性质。独立支配多项式按集合大小计数，三个连续次数的系数给出对数凹性的检验。",
+      "statement": "对每个整数 $n\\ge 2$，令 $G_n=\\mathcal G(\\mathbb Z/n\\mathbb Z)$，将其独立支配多项式写成\n$$\nD_i(G_n;x)=\\sum_{j\\ge 0} a_j(n)x^j.\n$$\n其中 $a_j(n)$ 是大小为 $j$ 的独立支配集的个数。独立支配集中的任意两个顶点均不相邻，且集合外的每个顶点都与集合内某个顶点相邻。\n\n这里的对数凹性指对每个整数 $j\\ge 0$ 都有\n$$\na_j(n)a_{j+2}(n)\\le a_{j+1}(n)^2\n$$\n系数序列保留每个次数，缺项的系数为零。问这一性质是否对所有整数 $n\\ge 2$ 成立？",
+      "title": "删减共极大图的独立支配多项式的对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034114-E4CF-ComaximalIndependentDominationLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The smallest admissible moduli include prime powers, where the graph is empty and the polynomial is constant one. Degrees with no family of the indicated weight, including internal gaps and the tail, have coefficient zero.",
+    "correspondence": {
+      "conclusion": "For all admissible moduli and natural starting indices, the product of the first and third coefficients is at most the square of the middle coefficient.",
+      "correspondence": "The residue class type weight and maximal intersecting family bijection turn the middle identity of Theorem Five dot Five into a finite cardinality at each degree. The final Lean comparison uses those exact counts.",
+      "definitions": "The reduced graph removes units and the Jacobson radical. Nonempty proper subsets of the distinct primes index type classes. The coefficient counts maximal intersecting families at each total class size.",
+      "hypotheses": "The modulus is an integer at least two. Every degree index is a natural number. The sequence includes zero counts at absent degrees and applies to every finite nonzero residue ring.",
+      "reviewer": "site-review-IMQG1JgTT0lnvakLf5VrKrUleysM-jpMUCIcp_MuR-s",
+      "scope": "The target formalizes the universal log-concavity question for the independent domination polynomial. The other polynomials, unimodality and zero analysis in the same numbered problem are separate research questions.",
+      "source_statement": "Problem Seven dot Three names log-concavity for the three polynomials in Theorem Five dot Five. This proposition takes the independent domination polynomial and asks whether its degree coefficients are log-concave for every modulus."
+    },
+    "dependencies": "The original graph definition, Theorem Two dot Four, Theorem Four dot One, Corollary Five dot Four and the middle identity of Theorem Five dot Five justify the model. Mathlib provides natural arithmetic, prime factors and finite set operations.",
+    "domains": "The modulus, primes, class sizes, family sizes, degrees and coefficients are natural numbers. The residue ring viewpoint is valid for positive moduli and the quotient used for class size is exact.",
+    "nonvacuity": "The family weights at modulus thirty are five, seven, nine and fourteen. The fifth, sixth and seventh coefficients are one, zero and one, respectively, which falsifies the universally quantified inequality.",
+    "preparer": "site-publication-949f12b8efc93bc5b9abbddf064c2b13804805ff",
+    "reviewer": "site-review-IMQG1JgTT0lnvakLf5VrKrUleysM-jpMUCIcp_MuR-s",
+    "source_sha256": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8",
+    "target_digest": "11d72db8f8c0196f7d0aa6f526059ce1a3a60ee5d3cdf8e573f479b0aa225129"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Section Seven, Problem Seven dot Three, the independent domination polynomial and log-concavity. The middle identity of Theorem Five dot Five specifies the polynomial.",
+    "path": "README.md",
+    "prior_credit": "Mehdi-Nezhad posed the broader question in Problem Seven dot Three. Theorem Five dot Five and the four family weights in Example Five dot Seven give a counterexample to universal log-concavity. Example Five dot Seven also cites Rather for the polynomial of the full graph.",
+    "revision": "949f12b8efc93bc5b9abbddf064c2b13804805ff",
+    "sha256": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8"
+  },
+  "source_digest": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8",
+  "sources": {
+    "README.md": {
+      "sha256": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let primes := n.primeFactors\n    let radical := primes.prod id\n    let types := (primes.powerset.erase ∅).erase primes\n    let weight (A : Finset ℕ) : ℕ :=\n      (n / radical) * (primes \\ A).prod (fun p => p - 1)\n    let maximalIntersecting (family : Finset (Finset ℕ)) : Prop :=\n      (∀ A ∈ family, ∀ B ∈ family, (A ∩ B).Nonempty) ∧\n        ∀ A ∈ types, (∀ B ∈ family, (A ∩ B).Nonempty) → A ∈ family\n    let coeff (j : ℕ) : ℕ :=\n      (types.powerset.filter fun family =>\n        maximalIntersecting family ∧ family.sum weight = j).card\n    ∀ j : ℕ, coeff j * coeff (j + 2) ≤ coeff (j + 1) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "11d72db8f8c0196f7d0aa6f526059ce1a3a60ee5d3cdf8e573f479b0aa225129"
+  },
+  "target_id": "proposition"
+}

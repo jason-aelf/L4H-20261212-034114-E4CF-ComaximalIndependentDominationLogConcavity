@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero ring at modulus one and the infinite integer ring at modulus zero fall outside the stated finite nonzero domain.",
+      "clause": "modulus",
+      "conclusion": "The hypothesis on the modulus implies the universal assertion over all coefficient degrees for that residue ring.",
+      "definitions": "The graph is taken on the residue ring for the bound modulus, with its reduced vertex set defined in the manuscript.",
+      "dependencies": "The opening paragraph of Section One gives the ring convention, and the polynomial definitions in Section Five take finite graphs.",
+      "hypotheses": "A modulus at least two yields a finite commutative ring with distinct zero and identity, as required in the paper.",
+      "nonvacuity": "The domain includes composite moduli with several different prime divisors and prime powers such as four.",
+      "quantifiers": "The outer universal binder covers every integer modulus at least two through its unique corresponding natural number.",
+      "scope_and_credit": "Elham Mehdi-Nezhad asks for all moduli in Problem Seven dot Three. The present question picks the independent domination polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a prime power the set of primes is a singleton and both of its subsets are erased, giving the empty reduced graph.",
+      "clause": "reduced-types",
+      "conclusion": "Erasing both endpoint subsets of the powerset gives precisely the types of vertices of the reduced graph. Disjoint types characterize adjacency.",
+      "definitions": "A type records the maximal ideals containing a residue. Units have the empty type, and radical elements have the entire type.",
+      "dependencies": "Section One defines the reduced comaximal graph. Lemma Two dot Three and Theorem Two dot Four identify its nonempty type classes and adjacency.",
+      "hypotheses": "In this finite residue ring the maximal ideals are indexed by the distinct primes dividing the modulus.",
+      "nonvacuity": "Two distinct prime divisors give two singleton types. Each occurs because the Chinese remainder theorem supplies a residue in that class.",
+      "quantifiers": "For each admissible modulus, the universe of types consists of all nonempty proper subsets of the set of its distinct prime divisors.",
+      "scope_and_credit": "The paper describes the reduced graph via the weighted type graph and credits earlier work on the underlying blowup structure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime power has an empty type universe and no type class requires evaluation. The empty family weight is zero.",
+      "clause": "class-size",
+      "conclusion": "The finite product in Lean counts exactly the residues of the specified type by the class size in Corollary Five dot Four.",
+      "definitions": "The radical of the modulus is the product of its distinct primes. Each class size is the quotient by that radical times the product of the prime decrements.",
+      "dependencies": "Lemma Two dot Three gives type sizes in the general ring. Corollary Five dot Four gives the residue class specialization and the totient of a squarefree product factors.",
+      "hypotheses": "The radical is positive and divides the modulus. Each prime divisor is at least two, so the quotient is exact and natural subtraction agrees with ordinary subtraction.",
+      "nonvacuity": "For modulus six the two singleton types have positive sizes two and one, giving both types a nonempty class.",
+      "quantifiers": "For every admissible modulus and every vertex type, the weight multiplies one factor for each prime outside that type.",
+      "scope_and_credit": "The formula specializes Mehdi-Nezhad’s class size to integer residue rings with arbitrary positive prime exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In an empty type universe the empty family satisfies both clauses. In a nonempty universe the second clause excludes the empty family.",
+      "clause": "maximal-intersection",
+      "conclusion": "Membership of each compatible type encodes inclusion maximality. Theorem Four dot One identifies these families with independent dominating sets.",
+      "definitions": "Disjoint types are adjacent in the type graph. A family is maximal intersecting when it is pairwise intersecting and contains every type it could add.",
+      "dependencies": "Theorem Two dot Four gives the disjointness graph presentation and Theorem Four dot One gives the correspondence with independent dominating sets.",
+      "hypotheses": "Families come from the powerset of the type universe, whose members are all nonempty. Self intersection therefore causes no extra condition.",
+      "nonvacuity": "With two prime divisors, either singleton type forms a one member maximal intersecting family and the two types are disjoint.",
+      "quantifiers": "The first condition checks every pair of family members. The second checks every type in the ambient finite type universe.",
+      "scope_and_credit": "The manuscript uses Mehdi-Nezhad’s independent domination correspondence. Maximal means inclusion maximal, which is the condition used in the generating polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a prime power the only family contributes at degree zero. At any degree without a matching weight the filter is empty and the coefficient is zero.",
+      "clause": "coefficients",
+      "conclusion": "Each maximal intersecting family contributes once at its weight. Families of the same weight all count toward the same coefficient.",
+      "definitions": "The coefficient is the cardinality of the filtered powerset. The weight sum is the size of the union of the type classes in a family.",
+      "dependencies": "Theorem Four dot One gives the bijection onto independent dominating sets. The middle identity in Theorem Five dot Five uses each family exactly once.",
+      "hypotheses": "The residue graph and the type universe are finite. The partition into disjoint type classes makes the size of each union the sum of its class sizes.",
+      "nonvacuity": "The four families listed in Example Five dot Seven have four distinct weights and give positive coefficients of the reduced graph polynomial.",
+      "quantifiers": "For each natural degree the count ranges over every subfamily of the type universe and retains the maximal intersecting families of the indicated weight.",
+      "scope_and_credit": "The middle identity is the independent domination polynomial of the reduced graph. The other identities in Theorem Five dot Five count different objects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting index zero tests middle degree one, and sufficiently high degrees have coefficient zero. Internal zero coefficients are included.",
+      "clause": "log-concavity",
+      "conclusion": "The product of the coefficients at the first and third degrees is at most the square of the coefficient at the second degree.",
+      "definitions": "The adjacent coefficient test compares the product of the two outer coefficients to the square of the middle coefficient in the full degree sequence.",
+      "dependencies": "Problem Seven dot Three names log-concavity. Theorem Five dot Five and the family weights in Example Five dot Seven give the counterexample.",
+      "hypotheses": "Every absent degree has coefficient zero. The comparison is on nonnegative counts with no further restrictions on the modulus or index.",
+      "nonvacuity": "At modulus thirty the fifth and seventh coefficients are one and the sixth is zero, so this universal positive assertion has a counterexample.",
+      "quantifiers": "At every admissible modulus, the inner universal binder ranges over every natural starting index and tests the three consecutive degrees beginning there.",
+      "scope_and_credit": "Mehdi-Nezhad posed the original research question and supplied the family weights. The target states the universal adjacent coefficient assertion for independent domination.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f840837b3e1d423d6f0be84094c367c3ca20cd3688fdf090415aa8d0b1676e1",
+  "repository": "lean4human/L4H-20261212-034114-E4CF-ComaximalIndependentDominationLogConcavity",
+  "reviewer_operation": "site-review-IMQG1JgTT0lnvakLf5VrKrUleysM-jpMUCIcp_MuR-s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript takes the log-concavity of the independent domination polynomial from Problem Seven dot Three and makes the universal coefficient test explicit. Section One fixes the ring and graph, and Sections Two, Four and Five justify the finite count for each degree. The anchors cover the modulus, types, weights, maximality, coefficients and universal comparison, including the empty reduced graph and zero coefficients at absent degrees. The frozen assertion is the positive universal inequality, whose negation follows on paper from the family weights in Example Five dot Seven.",
+  "source_digest": "5317c1ac48cfd7b41c3806082d466d976180b6680bd50b7249ed26492eaaefb8",
+  "target_id": "proposition"
+}
